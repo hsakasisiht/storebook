@@ -1,0 +1,138 @@
+.cart-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1200;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-secondary-accent);
+  border-radius: var(--radius-medium);
+  box-shadow: var(--shadow-hover);
+  overflow: hidden;
+  animation: cartToastSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cart-toast-thumb {
+  width: 44px;
+  height: 62px;
+  object-fit: cover;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--color-border-subtle);
+  flex-shrink: 0;
+}
+
+.cart-toast-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cart-toast-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-secondary-accent);
+}
+
+.cart-toast-check {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.cart-toast-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cart-toast-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-primary-accent);
+  margin-top: 2px;
+  align-self: flex-start;
+}
+
+.cart-toast-link:hover {
+  text-decoration: underline;
+}
+
+.cart-toast-close {
+  background: none;
+  border: none;
+  color: var(--color-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 4px;
+  align-self: flex-start;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.cart-toast-close:hover {
+  color: var(--color-text-heading);
+}
+
+.cart-toast-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background-color: var(--color-secondary-accent);
+  transform-origin: left center;
+  animation: cartToastCountdown 2.8s linear forwards;
+}
+
+@keyframes cartToastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cartToastCountdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 540px) {
+  .cart-toast {
+    right: 16px;
+    left: 16px;
+    bottom: 16px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-toast,
+  .cart-toast-progress {
+    animation: none;
+  }
+}

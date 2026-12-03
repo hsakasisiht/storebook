@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { useAuth } from './AuthContext';
 import {
   fetchCart,
@@ -23,6 +23,19 @@ export const CartProvider = ({ children }) => {
   });
 
   const [loading, setLoading] = useState(false);
+  const [lastAdded, setLastAdded] = useState(null);
+  const toastTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  const clearLastAdded = () => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    setLastAdded(null);
+  };
 
   // Sync with backend if authenticated
   useEffect(() => {
@@ -66,6 +79,17 @@ export const CartProvider = ({ children }) => {
   const addToCart = async (book, quantity = 1) => {
     const targetBookId = book._id || book.id;
     const qty = Math.max(1, parseInt(quantity, 10) || 1);
+
+    // Trigger cart feedback animation and auto-clear after 2.8s
+    setLastAdded({
+      book,
+      quantity: qty,
+      timestamp: Date.now(),
+    });
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => {
+      setLastAdded(null);
+    }, 2800);
 
     // Update local state immediately for fast feedback
     setItems((prevItems) => {
@@ -163,6 +187,8 @@ export const CartProvider = ({ children }) => {
     updateQuantity,
     clearCart,
     loading,
+    lastAdded,
+    clearLastAdded,
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

@@ -2,6 +2,7 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import { Header } from '../components/common/Header';
 import { Footer } from '../components/common/Footer';
+import { CartToast } from '../components/common/CartToast';
 
 export const StoreLayout = ({ children }) => {
   return (
@@ -11,6 +12,7 @@ export const StoreLayout = ({ children }) => {
         {children || <Outlet />}
       </main>
       <Footer />
+      <CartToast />
     </div>
   );
 };

@@ -78,6 +78,57 @@
   font-weight: 700;
   padding: 2px 7px;
   border-radius: var(--radius-small);
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.cart-badge-pop {
+  animation: cartBadgeBounce 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cart-plus-one {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--color-secondary-accent);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-secondary-accent);
+  padding: 1px 5px;
+  border-radius: var(--radius-small);
+  pointer-events: none;
+  animation: floatUpFade 0.7s ease-out forwards;
+}
+
+@keyframes cartBadgeBounce {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.38);
+  }
+  70% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes floatUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.85);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.95);
+  }
 }
 
 .user-nav-group, .auth-nav-group {

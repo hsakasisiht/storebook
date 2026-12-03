@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getBookById } from '../../services/bookService';
 import { useCart } from '../../context/CartContext';
@@ -13,6 +13,13 @@ export const BookDetailsPage = () => {
   const [error, setError] = useState(null);
   const [quantity, setQuantity] = useState(1);
   const [addedMessage, setAddedMessage] = useState(false);
+  const timerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     let isMounted = true;
@@ -45,7 +52,8 @@ export const BookDetailsPage = () => {
     if (book && (book.stock ?? 0) > 0) {
       addToCart(book, quantity);
       setAddedMessage(true);
-      setTimeout(() => setAddedMessage(false), 3000);
+      if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => setAddedMessage(false), 3000);
     }
   };
 
@@ -142,10 +150,25 @@ export const BookDetailsPage = () => {
 
               <button
                 type="button"
-                className="btn btn-primary btn-add-cart-large"
+                className={`btn btn-primary btn-add-cart-large ${addedMessage ? 'is-added' : ''}`}
                 onClick={handleAdd}
               >
-                Add {quantity} to Cart &bull; ₹{(book.price * quantity).toFixed(2)}
+                {addedMessage ? (
+                  <span className="book-add-feedback">
+                    <svg className="add-check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="M3 8.5L6.5 12L13 4.5"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    Added {quantity} to Cart
+                  </span>
+                ) : (
+                  <>Add {quantity} to Cart &bull; ₹{(book.price * quantity).toFixed(2)}</>
+                )}
               </button>
 
               {addedMessage && (

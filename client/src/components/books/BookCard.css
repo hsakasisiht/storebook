@@ -141,6 +141,58 @@
 .book-add-btn {
   padding: 6px 14px;
   font-size: 0.85rem;
+  min-width: 102px;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
+}
+
+.book-add-btn.is-added {
+  background-color: var(--color-secondary-accent);
+  border-color: var(--color-secondary-accent);
+  color: #FFFFFF;
+  animation: cartBtnPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.book-add-btn.is-added:hover {
+  background-color: var(--color-secondary-accent);
+  border-color: var(--color-secondary-accent);
+}
+
+.book-add-feedback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.add-check-icon {
+  width: 14px;
+  height: 14px;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: checkDraw 0.32s ease-out forwards;
+}
+
+@keyframes cartBtnPop {
+  0% {
+    transform: scale(0.94);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes checkDraw {
+  0% {
+    stroke-dashoffset: 24;
+    opacity: 0.4;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
 }
 
 @media (max-width: 480px) {

@@ -7,7 +7,7 @@ import './Header.css';
 
 export const Header = () => {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
-  const { totalItems } = useCart();
+  const { totalItems, lastAdded } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
 
@@ -63,7 +63,19 @@ export const Header = () => {
             onClick={closeMenu}
           >
             <span>Cart</span>
-            {totalItems > 0 && <span className="cart-badge">{totalItems}</span>}
+            {totalItems > 0 && (
+              <span
+                key={`badge-${lastAdded?.timestamp || 'idle'}`}
+                className={`cart-badge ${lastAdded ? 'cart-badge-pop' : ''}`}
+              >
+                {totalItems}
+              </span>
+            )}
+            {lastAdded && (
+              <span key={lastAdded.timestamp} className="cart-plus-one" aria-hidden="true">
+                +{lastAdded.quantity}
+              </span>
+            )}
           </NavLink>
 
           {isAuthenticated ? (

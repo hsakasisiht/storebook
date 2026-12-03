@@ -1,16 +1,27 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import './BookCard.css';
 
 export const BookCard = ({ book }) => {
   const { addToCart } = useCart();
+  const [justAdded, setJustAdded] = useState(false);
+  const timerRef = useRef(null);
   const isOutOfStock = (book.stock ?? 0) <= 0;
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const handleAddToCart = (e) => {
     e.preventDefault();
     if (!isOutOfStock) {
       addToCart(book, 1);
+      setJustAdded(true);
+      if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => setJustAdded(false), 1500);
     }
   };
 
@@ -56,12 +67,29 @@ export const BookCard = ({ book }) => {
 
           <button
             type="button"
-            className="btn btn-primary book-add-btn"
+            className={`btn btn-primary book-add-btn ${justAdded ? 'is-added' : ''}`}
             disabled={isOutOfStock}
             onClick={handleAddToCart}
             aria-label={`Add ${book.title} to cart`}
           >
-            {isOutOfStock ? 'Sold Out' : 'Add to Cart'}
+            {isOutOfStock ? (
+              'Sold Out'
+            ) : justAdded ? (
+              <span className="book-add-feedback">
+                <svg className="add-check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 8.5L6.5 12L13 4.5"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                Added
+              </span>
+            ) : (
+              'Add to Cart'
+            )}
           </button>
         </div>
       </div>
