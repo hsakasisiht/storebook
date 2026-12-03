@@ -1,10 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import './BookCard.css';
 
 export const BookCard = ({ book }) => {
   const { addToCart } = useCart();
+  const navigate = useNavigate();
   const [justAdded, setJustAdded] = useState(false);
   const timerRef = useRef(null);
   const isOutOfStock = (book.stock ?? 0) <= 0;
@@ -15,8 +16,14 @@ export const BookCard = ({ book }) => {
     };
   }, []);
 
+  const handleCardClick = (e) => {
+    if (e.target.closest('button, a')) return;
+    navigate(`/books/${book._id}`);
+  };
+
   const handleAddToCart = (e) => {
     e.preventDefault();
+    e.stopPropagation();
     if (!isOutOfStock) {
       addToCart(book, 1);
       setJustAdded(true);
@@ -28,7 +35,7 @@ export const BookCard = ({ book }) => {
   const defaultCover = 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=600&q=80';
 
   return (
-    <article className="book-card card">
+    <article className="book-card card" onClick={handleCardClick}>
       <Link to={`/books/${book._id}`} className="book-card-media">
         <img
           src={book.coverImage || defaultCover}
